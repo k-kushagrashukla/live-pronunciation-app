@@ -27,7 +27,7 @@ const MIN_DURATION_SEC = 28;
 const MAX_DURATION_SEC = 47;
 
 const HF_API_KEY = process.env.HF_API_KEY;
-const HF_MODEL = process.env.HF_MODEL || "openai/whisper-large-v3";
+const HF_MODEL = process.env.HF_MODEL || "openai/whisper-large-v3-turbo";
 
 if (!HF_API_KEY) {
   console.warn("WARNING: HF_API_KEY is not set. /api/assess will fail until it is configured.");

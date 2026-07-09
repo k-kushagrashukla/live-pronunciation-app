@@ -44,7 +44,7 @@ Edit `.env`:
 
 ```
 HF_API_KEY=hf_xxxxxxxxxxxxxxxx
-HF_MODEL=openai/whisper-small
+HF_MODEL=openai/whisper-large-v3-turbo
 PORT=3000
 ```
 

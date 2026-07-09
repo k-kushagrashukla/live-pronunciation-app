@@ -24,7 +24,7 @@
                                                           ┌────────────────────────┐
                                                           │  Hugging Face           │
                                                           │  Inference API           │
-                                                          │  (openai/whisper-small)  │
+                                                          │  (openai/whisper-large-v3-turbo)  │
                                                           └────────────────────────┘
 ```
 
@@ -34,7 +34,7 @@ separate frontend deployment — kept intentionally simple for this scope.
 
 ## 2. Models/APIs used, and why over alternatives
 
-**Hugging Face Inference API running `openai/whisper-small`** is the only
+**Hugging Face Inference API running `openai/whisper-large-v3-turbo`** is the only
 external AI call. It was chosen over a paid, purpose-built pronunciation
 API (e.g. Azure Pronunciation Assessment, which returns phoneme-level scores
 natively) for one deliberate reason: **it requires no payment method or
@@ -138,6 +138,14 @@ touches:
 - **Free-tier cold starts** (both Render and Hugging Face) mean the very
   first request after inactivity can take 30-50+ seconds. Acceptable for an
   assignment; would need paid/always-on tiers for production.
+- **Model selection required live trial-and-error**: Hugging Face's free
+  `hf-inference` provider only serves a specific, changing subset of models
+  at any time. Several reasonable Whisper variants either weren't mapped to
+  the provider at all or timed out under load; `openai/whisper-large-v3-turbo`
+  was confirmed working by checking Hugging Face's own current
+  provider-mapping documentation rather than assuming. A production build
+  would pin this to a paid, dedicated endpoint to avoid depending on which
+  models the free tier happens to be serving on a given day.
 
 ## 6. What I'd build next with another week
 
